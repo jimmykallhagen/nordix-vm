@@ -171,19 +171,13 @@ With compressed ARC:      disk -> ARC (compressed) → decompress on use
 
 This means the ARC can hold **more data for the same amount of RAM**:
 
-| Algorithm | Typical ratio | 40 GB ARC -> Effective capacity |
-|---|---|---|
-| lz4 | ~2.0x | ~80 GB |
-| zstd | ~2.5x | ~100 GB |
-| zstd (high) | ~3.0x | ~120 GB |
-
 ### Choosing a compression algorithm
 
 The right choice depends on your CPU strength relative to your RAM budget:
 
 | Algorithm | CPU cost | Compression | Best when |
 |---|---|---|---|
-| lz4 | Very low | Moderate | Weak CPU, or RAM is plentiful |
+| lz4 | Very low | Moderate | Weak CPU, RAM is plentiful and when speed mathers |
 | zstd-3 | Low–medium | Good | General purpose, balanced systems |
 | zstd-5 / zstd-7 | Medium–high | Very good | Strong CPU, limited RAM |
 | zstd-19 | Extremely high | Maximum | Almost never worth it |
